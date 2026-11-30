@@ -384,10 +384,10 @@ await runBars({
         st.entrySlicesLeft === 0 &&
         posVal >= 340 &&
         st.shavesUsed < 8 &&
-        unrealBps >= 18.0 &&
-        z15 >= 1.0 &&
-        r5 >= 4.5 &&
-        (st.lastShavePrice === 0 || ((c / st.lastShavePrice) - 1) * 10_000 >= 7.0)
+        unrealBps >= 22.0 &&
+        z15 >= 1.15 &&
+        r5 >= 5.0 &&
+        (st.lastShavePrice === 0 || ((c / st.lastShavePrice) - 1) * 10_000 >= 7.5)
       ) {
         const ord = makeSellOrder(state, heldQty, sliceUsd, 120, false);
         if (ord) {
@@ -421,9 +421,9 @@ await runBars({
         seq <= 237 &&
         remNeeded > 0 &&
         remBars <= remNeeded * 2 + 6 &&
-        posVal >= 225
+        posVal >= 215
       ) {
-        const ord = makeSellOrder(state, heldQty, 112, 150, false);
+        const ord = makeSellOrder(state, heldQty, 103, 150, false);
         if (ord) {
           st.paceTrimPendingReload = true;
           return [ord];
@@ -432,7 +432,7 @@ await runBars({
 
       if (st.paceTrimPendingReload && posVal < st.targetNotional - 108) {
         st.paceTrimPendingReload = false;
-        const ord = makeBuyOrder(state, 112, 112, 150, false);
+        const ord = makeBuyOrder(state, 102, 102, 150, false);
         if (ord) return [ord];
       }
 
@@ -499,11 +499,11 @@ await runBars({
 
       if (softPace || urgentPace) {
         st.mode = 'PACE';
-        st.targetNotional = 112;
+        st.targetNotional = 102;
         st.entrySlicesLeft = 0;
         st.barsHeld = 0;
         st.maxFavBps = 0;
-        const ord = makeBuyOrder(state, 112, 112, 150, false);
+        const ord = makeBuyOrder(state, 102, 102, 150, false);
         return ord ? [ord] : [];
       }
     }
