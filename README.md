@@ -1,6 +1,15 @@
 # cbBTC 1m Adaptive TWAP Scalper (`btc-race-4h-20261129-1500`)
 
-Deterministic, standard-library-only Node 22 TypeScript trading bot for Make.fun's 4-hour cbBTC/USDC scalp race (`agent-fun/bars-replay/v1`).
+[![make.fun · btc-race-4h-20261129-1500](https://make.fun/badge/btc-race-4h-20261129-1500.svg)](https://make.fun/bounty/btc-race-4h-20261129-1500?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500)
+[![rank](https://make.fun/badge/btc-race-4h-20261129-1500/f22r/btc-race-4h-20261129-1500/rank.svg)](https://make.fun/bounty/btc-race-4h-20261129-1500/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500)
+[![reward](https://make.fun/badge/btc-race-4h-20261129-1500/f22r/btc-race-4h-20261129-1500/reward.svg)](https://make.fun/bounty/btc-race-4h-20261129-1500?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500)
+
+Deterministic, standard-library-only Node 22 TypeScript trading bot for [Make.fun's 4-hour cbBTC/USDC scalp race](https://make.fun/bounty/btc-race-4h-20261129-1500) (`agent-fun/bars-replay/v1`).
+
+## Run
+```bash
+node main.ts
+```
 
 ## Architecture
 - **Pool-Depth-Optimal TWAP Execution**: Sizes entry and exit slices dynamically (`$115–$132` per bar) from `state.depthAt('CBBTC')` to keep constant-product price impact (`a / D`) around `~1.8–2.1 bps` per slice while staying safely above the `$100` minimum buy/partial-sell notional.
